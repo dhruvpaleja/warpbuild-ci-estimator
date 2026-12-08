@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter Display"; src: url("./fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "GeistMono"; src: url("./fonts/geistmono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+@theme {
+  --font-sans: "Inter Display", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "GeistMono", ui-monospace, monospace;
+  --color-ink: #000000;
+  --color-coal: #0a0a0a;
+  --color-edge: #262626;
+  --color-mute: #8c8c8c;
+  --color-soft: #b3b3b3;
+  --color-paper: #fafafa;
+  --color-go: #1fc65a;
+  --color-go2: #0e7a37;
+  --color-warn: #f5b13d;
+}
+
+html { background: #000; color: #fafafa; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--color-go); color: #000; }
+.kin { font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+.mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; padding: .8rem 1.2rem; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; transition: transform .2s, background .2s, color .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-w { background: #fff; color: #000; }
+.btn-o { border: 1px solid #3a3a3a; color: #fff; }
+.btn-o:hover { border-color: #fff; }
+.cell { border: 1px solid var(--color-edge); background: var(--color-coal); }
+.grid-lines { background-image: linear-gradient(#141414 1px, transparent 1px), linear-gradient(90deg, #141414 1px, transparent 1px); background-size: 48px 48px; }
+@keyframes marq { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marq { animation: marq 60s linear infinite; }
+.marq:hover { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0 } }
+.caret { animation: blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .marq, .caret { animation: none; } }
